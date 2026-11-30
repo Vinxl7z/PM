@@ -1,5 +1,11 @@
 name: Build PS2 ELF
-on: [push, workflow_dispatch]
+on:
+  push:
+    paths-ignore:
+      - 'build.log'
+  workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -7,7 +13,23 @@ jobs:
     steps:
       - run: apk add --no-cache git make
       - uses: actions/checkout@v4
-      - run: make
+      - name: Compilar
+        run: |
+          set +e
+          make > build.log 2>&1
+          echo "EXIT CODE: $?" >> build.log
+          echo "PS2SDK=$PS2SDK PS2DEV=$PS2DEV" >> build.log
+          ls "$PS2SDK/samples" >> build.log 2>&1
+          test -f purplemayhem.elf
+      - name: Salvar log
+        if: always()
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "build-bot"
+          git config user.email "bot@example.com"
+          git add -f build.log
+          git commit -m "build log [skip ci]" || true
+          git push || true
       - uses: actions/upload-artifact@v4
         with:
           name: purplemayhem-elf
