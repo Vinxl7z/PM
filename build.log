@@ -1,0 +1,29 @@
+mips64r5900el-ps2-elf-gcc -D_EE -G0 -O2 -Wall -gdwarf-2 -gz  -I/usr/local/ps2dev/ps2sdk/ee/include -I/usr/local/ps2dev/ps2sdk/common/include -I.  -c src/main.c -o src/main.o
+src/main.c:12:10: fatal error: gsKit.h: No such file or directory
+   12 | #include <gsKit.h>
+      |          ^~~~~~~~~
+compilation terminated.
+make: *** [/usr/local/ps2dev/ps2sdk/samples/Makefile.eeglobal:65: src/main.o] Error 1
+EXIT CODE: 2
+PS2SDK=/usr/local/ps2dev/ps2sdk PS2DEV=/usr/local/ps2dev
+Makefile
+Makefile.eeglobal
+Makefile.eeglobal_cpp
+Makefile.iopglobal
+Makefile.ioprp
+Makefile.pref
+cpp-hello
+debug
+draw
+font
+graph
+hello
+ioprpgen
+kernel
+libcglue
+libgs
+libprofglue
+libpthreadglue
+mpeg
+network
+rpc
