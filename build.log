@@ -1,10 +1,6 @@
-mips64r5900el-ps2-elf-gcc -D_EE -G0 -O2 -Wall -gdwarf-2 -gz  -I/usr/local/ps2dev/ps2sdk/ee/include -I/usr/local/ps2dev/ps2sdk/common/include -I.  -c src/main.c -o src/main.o
-src/main.c:12:10: fatal error: gsKit.h: No such file or directory
-   12 | #include <gsKit.h>
-      |          ^~~~~~~~~
-compilation terminated.
-make: *** [/usr/local/ps2dev/ps2sdk/samples/Makefile.eeglobal:65: src/main.o] Error 1
-EXIT CODE: 2
+mips64r5900el-ps2-elf-gcc -D_EE -G0 -O2 -Wall -gdwarf-2 -gz  -I/usr/local/ps2dev/ps2sdk/ee/include -I/usr/local/ps2dev/ps2sdk/common/include -I. -I/usr/local/ps2dev/gsKit/include -c src/main.c -o src/main.o
+mips64r5900el-ps2-elf-gcc -T/usr/local/ps2dev/ps2sdk/ee/startup/linkfile -O2 -o purplemayhem.elf src/main.o -L/usr/local/ps2dev/ps2sdk/ee/lib -Wl,-zmax-page-size=128 -L/usr/local/ps2dev/gsKit/lib  -lgskit -ldmakit -lmtap -lpad -ldebug -lc -lkernel
+EXIT CODE: 0
 PS2SDK=/usr/local/ps2dev/ps2sdk PS2DEV=/usr/local/ps2dev
 Makefile
 Makefile.eeglobal
